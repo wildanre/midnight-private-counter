@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "file": "index.js",
+  "sourceRoot": "../../",
+  "sources": ["contracts/counter.compact"],
+  "names": [],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;EAAA;;;;;;;;;;;;;;;;MAiCA,AAAA,SAeC;;;;;;;;;;;;;;;;;;;;;;OAAA;;;;GACA;EAjDD;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;IAyBA;;;;;;;;;yEAA6B;IAC7B;;;;;;;;;yEAAmC;;;;;;;GAuBlC;EApBD,AAAA,aAA+B;;0DAA/B,UAA+B;;;;;;;;;;;;;;GAAA;EAC/B,AAAA,eAAiC;;0DAAjC,YAAiC;;;;;;;;;;;;;;GAAA;EAGjC,AAAA,YAeC;UAbO,MAAmB;0CAClB,MAAI;UAGL,QAAuB;4BACtB,QAAM;UAGb,KAAK;IAAL;;;;;;;;;;6FAAA,KAAK;;;;wEAAA;IAIL;;;;;;;2HAAsB,QAAM;;yEAAlB;;GACX;;;;;;;;;;;;;;;;;;;;IAvBD;qCAAA;;;;;;;;;;;0GAA6B;KAAA;IAC7B;qCAAA;;;;;;;;;;;0GAAmC;KAAA;;;;;;;;;;;;"
+}
