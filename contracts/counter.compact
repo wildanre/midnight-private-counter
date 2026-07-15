@@ -1,0 +1,49 @@
+pragma language_version >= 0.16;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Private Access Counter — Midnight Builder Challenge, Level 1
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// PUBLIC (on-chain ledger state — visible to anyone inspecting the chain):
+//   • round      — how many valid increments have happened (a Counter ADT)
+//   • lastAmount — the most recent amount, DELIBERATELY disclosed on-chain
+//
+// PRIVATE (witnesses — supplied off-chain by the caller, never stored raw):
+//   • accessCode()   — a secret gate. The caller PROVES they know it, but it is
+//                      NEVER written to the ledger. This is the zero-knowledge
+//                      part: the chain only learns "the code was correct."
+//   • secretAmount() — an amount the caller chooses privately, then chooses to
+//                      reveal via disclose().
+//
+// WHAT THE USER PROVES WITHOUT REVEALING:
+//   "I know the correct access code" — enforced by assert(code == 42) inside the
+//   ZK circuit. The value 42 never leaves the proof; only its correctness does.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import CompactStandardLibrary;
+
+// ── PUBLIC LEDGER STATE ──────────────────────────────────────────────────────
+export ledger round: Counter;
+export ledger lastAmount: Uint<64>;
+
+// ── PRIVATE WITNESSES (circuit inputs, off-chain) ────────────────────────────
+witness accessCode(): Uint<64>;    // proven, never disclosed
+witness secretAmount(): Uint<64>;  // deliberately disclosed below
+
+// ── CIRCUIT ──────────────────────────────────────────────────────────────────
+export circuit increment(): [] {
+  // Gate: prove knowledge of the access code WITHOUT disclosing it.
+  const code = accessCode();
+  assert(code == 42, "invalid access code");
+
+  // Read the private amount and enforce an invariant on it privately.
+  const amount = secretAmount();
+  assert(amount > 0, "amount must be positive");
+
+  // Public state transition.
+  round.increment(1);
+
+  // Deliberate disclosure: only `amount` is revealed on-chain; `accessCode`
+  // never touches the ledger.
+  lastAmount = disclose(amount);
+}
