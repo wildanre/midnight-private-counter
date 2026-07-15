@@ -36,10 +36,11 @@ const derived = hd.hdWallet.selectAccount(0).selectRole(Roles.NightExternal).der
 if (derived.type !== 'keyDerived') throw new Error(`Key derivation failed: ${derived.type}`);
 
 const address = createKeystore(derived.key, getNetworkId()).getBech32Address().toString();
+// Faucet URLs used by the current first-party create-mn-app tooling.
 const faucet =
   network === 'preprod'
-    ? 'https://faucet.preprod.midnight.network'
-    : 'https://faucet.preview.midnight.network';
+    ? 'https://midnight-tmnight-preprod.nethermind.dev'
+    : 'https://midnight-tmnight-preview.nethermind.dev';
 
 console.log('\n──────────────────────────────────────────────────────────────');
 console.log('  Midnight Wallet');

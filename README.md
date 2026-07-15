@@ -104,10 +104,15 @@ Deployment is a manual step (it needs a faucet-funded wallet):
    npm run wallet -- preview        # or: preprod
    ```
 3. Fund the printed `mn_addr_...` address with tNight at the **Midnight faucet**:
-   - Preview: https://faucet.preview.midnight.network
-   - Preprod: https://faucet.preprod.midnight.network
-4. Run the deploy flow (via `create-mn-app` tooling or your deploy script) against
-   `--network preview` using that same seed, then copy the printed **contract
+   - Preview: https://midnight-tmnight-preview.nethermind.dev
+   - Preprod: https://midnight-tmnight-preprod.nethermind.dev
+4. Deploy using the harness in [`deploy/`](./deploy) (its README has the steps):
+   ```bash
+   cd deploy && npm install
+   npm run check-balance -- --network preview   # confirm funding landed
+   npm run deploy -- --network preview          # prints the contract address
+   ```
+   The funded seed is already shared with the harness. Copy the printed **contract
    address** into the table above.
 
 ## Initial Idea
