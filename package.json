@@ -1,0 +1,27 @@
+{
+  "name": "midnight-private-counter",
+  "version": "0.1.0",
+  "description": "Level 1 Midnight Builder Challenge — a privacy-preserving counter in Compact",
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "compile": "compact compile contracts/counter.compact managed",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "wallet": "tsx scripts/gen-wallet.ts"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.16.0"
+  },
+  "devDependencies": {
+    "@midnight-ntwrk/midnight-js-network-id": "^4.1.1",
+    "@midnight-ntwrk/midnight-js-utils": "^4.1.1",
+    "@midnight-ntwrk/wallet-sdk-hd": "^3.0.2",
+    "@midnight-ntwrk/wallet-sdk-unshielded-wallet": "^3.1.0",
+    "tsx": "^4.23.1",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
